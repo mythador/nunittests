@@ -1,0 +1,81 @@
+﻿@model UtilityApp.Web.Models.InputModel
+
+@* Single-page form hosting the three utility functions:
+   1) Count vowels in text
+   2) Check if a year is a leap year
+   3) Check if a number is a palindrome *@
+
+
+@{
+    ViewData["Title"] = "Utility Functions";
+}
+
+<h1>Utility Functions</h1>
+
+<hr />
+
+<!-- Section 1: Vowel Counting -->
+<section>
+    <h2>1. Vowel Counter</h2>
+    <form asp-action="CountVowels" method="post">
+        <div>
+            <label asp-for="VowelText">Enter text:</label>
+            <input asp-for="VowelText" />
+        </div>
+        <button type="submit">Count Vowels</button>
+    </form>
+
+    @if (Model.VowelCountResult.HasValue)
+    {
+        <p>Vowel count: <strong>@Model.VowelCountResult</strong></p>
+    }
+</section>
+
+<hr />
+
+<!-- Section 2: Leap Year Checker -->
+<section>
+    <h2>2. Leap Year Checker</h2>
+    <form asp-action="CheckLeapYear" method="post">
+        <div>
+            <label asp-for="Year">Enter year:</label>
+            <input asp-for="Year" type="number" />
+            <span asp-validation-for="Year" style="color:red"></span>
+        </div>
+        <button type="submit">Check Leap Year</button>
+    </form>
+
+    @if (Model.IsLeapYearResult.HasValue)
+    {
+        <p>
+            Result:
+            <strong>@(Model.IsLeapYearResult.Value ? "Leap year" : "Not a leap year")</strong>
+        </p>
+    }
+</section>
+
+<hr />
+
+<!-- Section 3: Palindrome Checker -->
+<section>
+    <h2>3. Palindrome Checker</h2>
+    <form asp-action="CheckPalindrome" method="post">
+        <div>
+            <label asp-for="PalindromeNumber">Enter number:</label>
+            <input asp-for="PalindromeNumber" type="number" />
+        </div>
+        <button type="submit">Check Palindrome</button>
+    </form>
+
+    @if (Model.IsPalindromeResult.HasValue)
+    {
+        <p>
+            Result:
+            <strong>@(Model.IsPalindromeResult.Value ? "Palindrome" : "Not a palindrome")</strong>
+        </p>
+    }
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
